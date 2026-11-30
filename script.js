@@ -47,8 +47,8 @@ function openBookingDialog() {
   dialog.setAttribute("aria-label", "Book a 30-minute call with Tehseen");
   dialog.innerHTML = `
     <div class="booking-tools">
-      <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open on Cal.com ↗</a>
-      <button type="button" autofocus>Close</button>
+      <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open calendar in a new tab ↗</a>
+      <button type="button" aria-label="Close booking calendar" autofocus><span aria-hidden="true">×</span></button>
     </div>
     <div id="booking-calendar"><p role="status">Loading available times…</p></div>`;
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
