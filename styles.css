@@ -313,7 +313,7 @@ main > section {
 }
 .booking-dialog {
   width: min(68rem, calc(100% - 3rem));
-  height: auto;
+  height: fit-content;
   max-width: none;
   max-height: calc(100dvh - 3rem);
   margin: auto;
