@@ -252,7 +252,7 @@ main > section {
 .taskemia-art {
   display: grid;
   place-items: center;
-  aspect-ratio: 1260 / 722;
+  aspect-ratio: 16 / 10;
   background: #fff2ba;
   border-radius: .4rem;
 }
@@ -261,6 +261,7 @@ main > section {
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
+  background: transparent;
   border-radius: 18%;
 }
 .client-proof {
