@@ -280,10 +280,16 @@ main > section {
 .client-proof footer {
   margin-top: .75rem;
 }
-.clutch-rating {
+.review-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.25rem;
   font-size: var(--small);
 }
-.clutch-rating strong {
+.review-ratings a {
+  font-weight: 700;
+}
+.review-ratings strong {
   font-size: var(--lead);
   color: var(--accent);
 }
