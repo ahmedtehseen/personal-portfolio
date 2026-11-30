@@ -238,28 +238,30 @@ main > section {
 .profile-links a {
   font-weight: 700;
 }
-.hero-proof {
-  align-self: stretch;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  background: var(--dark);
-  color: var(--dark-ink);
-  overflow: clip;
+.hero-portrait {
+  width: min(100%, 28rem);
+  justify-self: center;
+  overflow: hidden;
+  border-radius: .75rem;
 }
-.hero-proof img {
-  height: 100%;
-  min-height: 60vh;
+.hero-portrait img {
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 32% center;
+  object-position: center 30%;
 }
-.hero-proof figcaption {
+.taskemia-art {
   display: grid;
-  gap: 0.3rem;
-  padding: 1rem;
-  font-size: var(--small);
+  place-items: center;
+  aspect-ratio: 1260 / 722;
+  background: #fff2ba;
+  border-radius: .4rem;
 }
-.hero-proof figcaption span {
-  color: #cdd4cd;
+.additional-grid .taskemia-art img {
+  width: 26%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 18%;
 }
 .client-proof {
   display: grid;
@@ -309,15 +311,17 @@ main > section {
   font-weight: 400;
 }
 .booking-dialog {
-  width: min(70rem, calc(100% - 2rem));
-  height: min(50rem, 92dvh);
+  width: min(68rem, calc(100% - 3rem));
+  height: auto;
   max-width: none;
-  max-height: none;
+  max-height: calc(100dvh - 3rem);
   margin: auto;
   padding: 0;
   border: 0;
   background: white;
   color: var(--ink);
+  border-radius: .85rem;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 25%);
 }
 .booking-dialog[open] {
   display: flex;
@@ -334,20 +338,23 @@ html:has(.booking-dialog[open]) {
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  padding: .5rem 1rem;
-  border-bottom: 1px solid #c6cfc6;
+  padding: .25rem .75rem .25rem 1rem;
+  border-bottom: 0;
   font-size: var(--small);
 }
 .booking-tools button {
-  min-height: 44px;
-  padding: .5rem .75rem;
-  background: var(--surface);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  line-height: 1;
+  background: transparent;
   color: var(--ink);
   border: 0;
   font-weight: 700;
 }
 #booking-calendar {
-  flex: 1;
   overflow: auto;
   min-height: 0;
 }
@@ -743,8 +750,8 @@ blockquote footer {
   .hero {
     grid-template-columns: 1fr;
   }
-  .hero-proof img {
-    min-height: 48vw;
+  .hero-portrait {
+    width: min(70%, 22rem);
   }
   .project-index {
     grid-template-columns: 1fr;
@@ -774,8 +781,8 @@ blockquote footer {
     gap: 1.25rem;
   }
   .booking-dialog {
-    width: 100%;
-    height: 100dvh;
+    width: calc(100% - 1rem);
+    max-height: calc(100dvh - 1rem);
   }
   .site-header {
     min-height: 4rem;
@@ -795,11 +802,8 @@ blockquote footer {
     font-size: clamp(2.35rem, 10.5vw, 3rem);
     max-width: 14ch;
   }
-  .hero-proof {
-    margin-inline: calc(var(--margin) * -1);
-  }
-  .hero-proof img {
-    min-height: 72vw;
+  .hero-portrait {
+    width: min(85%, 20rem);
   }
   .section-heading {
     grid-template-columns: 1fr;
