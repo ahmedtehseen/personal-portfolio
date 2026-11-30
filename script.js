@@ -33,6 +33,37 @@ if (document.querySelector(".thank-you-page")) {
   }
 }
 
+const bookingUrl = "https://cal.com/tehseenahmed/30min";
+
+function openBookingDialog() {
+  const dialog = document.createElement("dialog");
+  dialog.className = "booking-dialog";
+  dialog.setAttribute("aria-label", "Book a 30-minute call with Tehseen");
+  dialog.innerHTML = `
+    <div class="booking-tools">
+      <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open on Cal.com ↗</a>
+      <button type="button" autofocus>Close</button>
+    </div>
+    <iframe title="Choose a time for a 30-minute call with Tehseen"></iframe>`;
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+  dialog.querySelector("iframe").src = bookingUrl + "/embed";
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[href]");
+  if (link?.href !== bookingUrl || link.closest("dialog") || event.defaultPrevented ||
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+      typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) return;
+  event.preventDefault();
+  openBookingDialog();
+});
+
 function ctaType(link) {
   const href = link.getAttribute("href") || "";
   if (href.includes("cal.com")) return "book_call";
