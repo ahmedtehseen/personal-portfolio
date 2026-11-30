@@ -295,6 +295,16 @@ main > section {
   font-size: var(--small);
   font-weight: 700;
 }
+.client-products li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.client-products img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .4rem;
+}
 .client-products small {
   font-weight: 400;
 }
@@ -336,11 +346,13 @@ html:has(.booking-dialog[open]) {
   border: 0;
   font-weight: 700;
 }
-.booking-dialog iframe {
+#booking-calendar {
   flex: 1;
-  width: 100%;
+  overflow: auto;
   min-height: 0;
-  border: 0;
+}
+#booking-calendar [role="status"] {
+  padding: 1rem;
 }
 .work {
   padding-block: clamp(4rem, 8vw, 7rem);

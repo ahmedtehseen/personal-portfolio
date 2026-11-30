@@ -36,6 +36,12 @@ if (document.querySelector(".thank-you-page")) {
 const bookingUrl = "https://cal.com/tehseenahmed/30min";
 
 function openBookingDialog() {
+  const existing = document.querySelector(".booking-dialog");
+  if (existing) {
+    existing.showModal();
+    return;
+  }
+
   const dialog = document.createElement("dialog");
   dialog.className = "booking-dialog";
   dialog.setAttribute("aria-label", "Book a 30-minute call with Tehseen");
@@ -44,15 +50,29 @@ function openBookingDialog() {
       <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open on Cal.com ↗</a>
       <button type="button" autofocus>Close</button>
     </div>
-    <iframe title="Choose a time for a 30-minute call with Tehseen"></iframe>`;
+    <div id="booking-calendar"><p role="status">Loading available times…</p></div>`;
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => dialog.remove(), { once: true });
   document.body.append(dialog);
   dialog.showModal();
-  dialog.querySelector("iframe").src = bookingUrl + "/embed";
+  // Cal's embed script consumes this queue when it finishes loading.
+  const cal = window.Cal = function () { cal.q.push(arguments); };
+  cal.q = [];
+  cal.ns = {};
+  cal("init", { origin: "https://app.cal.com" });
+  cal("inline", { elementOrSelector: "#booking-calendar", calLink: "tehseenahmed/30min",
+    config: { layout: "month_view", theme: "light" } });
+
+  const script = document.createElement("script");
+  script.src = "https://app.cal.com/embed/embed.js";
+  const status = dialog.querySelector('[role="status"]');
+  script.addEventListener("load", () => status.remove());
+  script.addEventListener("error", () => {
+    status.textContent = "The calendar couldn’t load. Open it on Cal.com to choose a time.";
+  });
+  document.head.append(script);
 }
 
 document.addEventListener("click", (event) => {
