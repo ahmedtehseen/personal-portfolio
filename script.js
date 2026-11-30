@@ -7,13 +7,31 @@ contactForm?.addEventListener("focusin", () => {
   contactFormStarted = true;
   window.gtag("event", "form_start", { form_name: "contact" });
 });
+const pendingLeadKey = "portfolio.pendingLead";
 contactForm?.addEventListener("submit", () => {
   if (typeof window.gtag !== "function") return;
-  window.gtag("event", "form_submit", {
-    form_name: "contact",
-    inquiry_type: contactForm.elements.intent?.value || "unknown",
-  });
+  const inquiryType = contactForm.elements.intent.value;
+  try {
+    sessionStorage.setItem(pendingLeadKey, JSON.stringify({ inquiryType, submittedAt: Date.now() }));
+  } catch {
+    // The native Netlify submission also works when storage is unavailable.
+  }
+  window.gtag("event", "form_submit", { form_name: "contact", inquiry_type: inquiryType });
 });
+
+if (document.querySelector(".thank-you-page")) {
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(pendingLeadKey));
+    sessionStorage.removeItem(pendingLeadKey);
+    const navigation = performance.getEntriesByType("navigation")[0];
+    const fromContact = document.referrer && new URL(document.referrer).origin === location.origin;
+    if (pending && fromContact && navigation?.type === "navigate" && Date.now() - pending.submittedAt < 300_000) {
+      window.gtag("event", "generate_lead", { form_name: "contact", inquiry_type: pending.inquiryType });
+    }
+  } catch {
+    // Skip lead tracking when the tab cannot supply a pending submission.
+  }
+}
 
 function ctaType(link) {
   const href = link.getAttribute("href") || "";
