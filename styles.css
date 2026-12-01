@@ -148,9 +148,15 @@ main > section {
   gap: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 .hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
   font-size: var(--small);
   font-weight: 800;
   color: var(--accent);
+}
+.hero-kicker strong {
+  color: var(--ink);
 }
 .hero h1 {
   max-width: 18ch;
@@ -792,17 +798,38 @@ blockquote footer {
   .nav-links {
     gap: 0.9rem;
   }
+  /* Portrait sits beside the name as an avatar row instead of alone. */
   .hero {
-    grid-template-columns: 1fr;
-    padding-top: 2.5rem;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1.25rem 0.9rem;
+    padding-top: 2rem;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero-copy > * {
+    grid-column: 1 / -1;
+  }
+  .hero-portrait {
+    grid-row: 1;
+    grid-column: 1;
+    width: 4rem;
+    justify-self: start;
+    border-radius: 50%;
+  }
+  .hero-portrait img {
+    aspect-ratio: 1;
+    object-position: center 18%;
+  }
+  .hero-copy > .hero-kicker {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    flex-direction: column;
+    line-height: 1.3;
   }
   .hero h1 {
     font-size: clamp(2.1rem, 9vw, 2.75rem);
-  }
-  .hero-portrait {
-    order: -1;
-    width: 7rem;
-    justify-self: start;
   }
   .hero-actions .button {
     flex: 1 1 100%;
