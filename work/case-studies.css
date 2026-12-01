@@ -21,7 +21,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.55fr);
   gap: clamp(3rem, 6vw, 7rem);
   align-items: center;
-  padding-block: clamp(3.5rem, 7vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 .case-hero-copy {
   display: grid;
@@ -29,8 +29,8 @@
 }
 .case-hero h1 {
   max-width: 14ch;
-  font-size: clamp(3rem, 1.8rem + 5vw, 6rem);
-  line-height: 0.94;
+  font-size: var(--display);
+  line-height: 1;
   letter-spacing: -0.035em;
 }
 .case-hero .hero-subcopy {
@@ -45,6 +45,7 @@
 }
 .case-hero-note {
   padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: var(--radius);
   background: var(--dark);
   color: var(--dark-ink);
 }
@@ -73,6 +74,46 @@
 .case-fact span {
   font-size: var(--small);
   color: var(--muted);
+}
+.case-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--margin);
+}
+.case-lead-figure {
+  margin: 0;
+}
+.case-lead-figure img {
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px #c6cfc6;
+}
+.case-lead-figure figcaption {
+  padding-top: 0.75rem;
+  color: var(--muted);
+  font-size: var(--small);
+}
+.case-lead-figure figcaption strong {
+  color: var(--ink);
+}
+.case-summary {
+  display: grid;
+  gap: 1.25rem;
+}
+.case-summary > div {
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+.case-summary dt {
+  margin-bottom: 0.35rem;
+  font-weight: 800;
+}
+.case-summary dd {
+  color: var(--muted);
+}
+.case-summary a {
+  font-weight: 700;
 }
 .case-section {
   padding: clamp(4rem, 7vw, 7rem) var(--margin);
@@ -267,6 +308,7 @@
   display: grid;
   gap: 1.25rem;
   padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: var(--radius);
   background: var(--dark-ink);
   color: var(--ink);
 }
@@ -294,6 +336,7 @@
 }
 @media (max-width: 820px) {
   .case-hero,
+  .case-lead,
   .case-split,
   .case-outcome {
     grid-template-columns: 1fr;
@@ -316,9 +359,12 @@
 }
 @media (max-width: 620px) {
   .case-hero h1 {
-    font-size: clamp(2.8rem, 12vw, 3.6rem);
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
   }
-  .case-fact-row,
+  .case-fact-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem var(--gutter);
+  }
   .case-grid,
   .case-flow,
   .case-gallery,

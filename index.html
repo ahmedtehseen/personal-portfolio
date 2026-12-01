@@ -6,7 +6,7 @@
     <title>Tehseen Ahmed | Senior Software Engineer</title>
     <meta
       name="description"
-      content="Senior software engineer and technical lead for complex web, mobile, API, and platform systems."
+      content="Senior software engineer for founders and product teams: web and mobile products, complex backends, and production AI integrations."
     />
     <link rel="canonical" href="https://tehseenahmed.me/" />
     <meta name="theme-color" content="#f1f3ef" />
@@ -17,7 +17,7 @@
     />
     <meta
       property="og:description"
-      content="Senior software engineer and technical lead for complex product systems."
+      content="Senior engineering for your next release: web and mobile products, complex backends, and production AI integrations."
     />
     <meta property="og:url" content="https://tehseenahmed.me/" />
     <meta
@@ -56,8 +56,8 @@
         >Tehseen Ahmed</a
       >
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#work">Work</a><a href="#about">About</a
-        ><a href="#proof">Proof</a><a href="#contact">Contact</a
+        <a href="#work">Work</a><a class="nav-secondary" href="#services">Services</a
+        ><a class="nav-secondary" href="#proof">Reviews</a><a href="#contact">Contact</a
         ><a class="nav-cta" href="https://cal.com/tehseenahmed/30min" target="_blank" rel="noreferrer"
           >Book a call</a
         >
@@ -66,38 +66,25 @@
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">
-            <span class="line"
-              ><span data-line style="--i: 0">Reliable systems.</span></span
-            ><span class="line"
-              ><span data-line style="--i: 1">Complex rules.</span></span
-            >
-          </h1>
-          <p class="hero-subcopy" data-load style="--d: 420ms">
-            I’m Tehseen Ahmed, a senior software engineer with nearly 10 years
-            of experience delivering production web, mobile, API, and platform
-            systems.
+          <p class="hero-kicker"><strong>Tehseen Ahmed</strong> <span>Senior software engineer</span></p>
+          <h1 id="hero-title">Senior engineering for your next release.</h1>
+          <p class="hero-subcopy">
+            I build and improve web and mobile products, from complex backends
+            to production AI integrations. Nearly 10 years of shipping
+            production systems for founders and product teams.
           </p>
-          <p class="hero-availability" data-load style="--d: 460ms">
-            <strong>Available for full-time roles</strong>
-            <span>40 hours a week, Monday to Friday</span>
-            <span>Works US, UK and European hours</span>
-          </p>
-          <div class="hero-actions" data-load style="--d: 500ms">
-            <a
-              class="button primary"
+          <div class="hero-actions">
+            <a class="button primary" href="#contact">Discuss your project</a
+            ><a class="button secondary" href="#work">See selected work</a
+            ><a
+              class="text-action"
               href="https://cal.com/tehseenahmed/30min"
               target="_blank"
               rel="noreferrer"
               >Book a 30-min call</a
-            ><a class="text-action" href="#work">See selected work</a>
+            >
           </div>
-          <div
-            class="profile-links"
-            data-load
-            style="--d: 560ms"
-            aria-label="Professional profiles"
-          >
+          <div class="profile-links" aria-label="Professional profiles">
             <a
               href="https://www.linkedin.com/in/tehseensiddiq/"
               target="_blank"
@@ -113,15 +100,23 @@
             >
           </div>
         </div>
-        <figure class="hero-portrait" data-load style="--d: 180ms">
-          <img src="./assets/portrait.webp" alt="Tehseen Ahmed" width="800" height="1067" fetchpriority="high" />
+        <figure class="hero-portrait">
+          <img
+            src="./assets/portrait.webp"
+            srcset="./assets/portrait-480.webp 480w, ./assets/portrait.webp 800w"
+            sizes="(max-width: 620px) 70vw, (max-width: 900px) 18rem, 22rem"
+            alt="Tehseen Ahmed"
+            width="800"
+            height="1067"
+            fetchpriority="high"
+          />
         </figure>
       </section>
 
       <section class="client-proof" aria-label="Client testimonial and reviews">
         <blockquote>
           <p>“We increased our users by 8000 after development of our mobile app.”</p>
-          <footer><a href="https://clutch.co/profile/digitaleap#review-304413">Eboni Boyd, Senior Manager, Museum Advocate</a></footer>
+          <footer><a href="https://clutch.co/profile/digitaleap#review-304413">Eboni Boyd, Senior Manager, Museum Advocate</a> · client-reported on Clutch</footer>
         </blockquote>
         <div class="client-reviews">
           <p class="review-ratings">
@@ -137,189 +132,135 @@
       </section>
 
       <section class="work" id="work" aria-labelledby="work-title">
-        <header class="section-heading" data-reveal>
-          <h2 id="work-title">Selected systems.</h2>
+        <header class="section-heading">
+          <h2 id="work-title">Selected client work.</h2>
           <p>
-            Three projects showing architecture, delivery ownership, production
-            constraints, and measurable outcomes.
+            Three products where I owned the hard parts: the data model, the
+            backend, and the delivery.
           </p>
         </header>
-        <div class="project-index" aria-label="Selected project index">
-          <a
-            class="project-row"
-            href="./work/museum-advocate/"
-            data-preview="museum"
-            data-reveal
-            ><img src="./assets/optimized/museum-dashboard-card.webp" alt="Museum Advocate collection dashboard" width="1260" height="722" loading="lazy"
-            ><span class="project-name">Museum Advocate</span
-            ><span class="project-problem"
-              >Move an inherited art app to museum-owned data.</span
-            ><span class="project-result"
-              ><strong>Owned</strong> architecture, migration, delivery</span
-            ><span class="project-result"
-              ><strong>Evidence</strong> three connected products</span
-            ><span class="project-arrow" aria-hidden="true">↗</span></a
+        <div class="project-index" aria-label="Selected case studies">
+          <a class="project-row project-featured" href="./work/museum-advocate/"
+            ><img
+              src="./assets/optimized/museum-dashboard-card.webp"
+              srcset="./assets/optimized/museum-dashboard-card-640.webp 640w, ./assets/optimized/museum-dashboard-card.webp 1260w"
+              sizes="(max-width: 900px) 100vw, 60vw"
+              alt="Museum Advocate collection dashboard"
+              width="1260"
+              height="722"
+              loading="lazy"
+            /><span class="project-body"
+              ><span class="project-name">Museum Advocate</span
+              ><span class="project-problem"
+                >Turned an inherited art app into a platform museums use to run
+                their own catalog data.</span
+              ><span class="project-result"
+                ><strong>My role</strong> Architecture, data migration, and
+                delivery lead</span
+              ><span class="project-result"
+                ><strong>Result</strong> Three connected products on one
+                backend. The client reported 8,000 more users after the mobile
+                app launch.</span
+              ><span class="project-link">Read case study <span aria-hidden="true">→</span></span></span
+            ></a
           >
-          <a
-            class="project-row"
-            href="./work/serve-me/"
-            data-preview="serve"
-            data-reveal
-            ><img src="./assets/optimized/serve-appointments-card.webp" alt="Serve Me appointment calendar" width="1260" height="680" loading="lazy"
-            ><span class="project-name">Serve Me</span
-            ><span class="project-problem"
-              >Model booking around real salon operations.</span
-            ><span class="project-result"
-              ><strong>Owned</strong> architecture and backend core</span
-            ><span class="project-result"
-              ><strong>Evidence</strong> 20–30 salon pilot</span
-            ><span class="project-arrow" aria-hidden="true">↗</span></a
+          <a class="project-row" href="./work/serve-me/"
+            ><img
+              src="./assets/optimized/serve-appointments-card.webp"
+              srcset="./assets/optimized/serve-appointments-card-640.webp 640w, ./assets/optimized/serve-appointments-card.webp 1260w"
+              sizes="(max-width: 900px) 100vw, 40vw"
+              alt="Serve Me appointment calendar"
+              width="1260"
+              height="680"
+              loading="lazy"
+            /><span class="project-body"
+              ><span class="project-name">Serve Me</span
+              ><span class="project-problem"
+                >Built salon booking around staff shifts, breaks, and services,
+                not just opening hours.</span
+              ><span class="project-result"
+                ><strong>My role</strong> Architecture and most of the
+                backend</span
+              ><span class="project-result"
+                ><strong>Result</strong> Closed pilot with 20–30 salons</span
+              ><span class="project-link">Read case study <span aria-hidden="true">→</span></span></span
+            ></a
           >
-          <a
-            class="project-row"
-            href="./work/infrastructure-planning-platform/"
-            data-preview="infrastructure"
-            data-reveal
-            ><img src="./assets/optimized/infrastructure-planning-platform-card.webp" alt="Infrastructure planning map workspace" width="1260" height="722" loading="lazy"
-            ><span class="project-name">Infrastructure planning</span
-            ><span class="project-problem"
-              >Keep map, climate, energy, and operational data together.</span
-            ><span class="project-result"
-              ><strong>Owned</strong> full-stack product delivery</span
-            ><span class="project-result"
-              ><strong>Evidence</strong> internal and client adoption</span
-            ><span class="project-arrow" aria-hidden="true">↗</span></a
+          <a class="project-row" href="./work/infrastructure-planning-platform/"
+            ><img
+              src="./assets/optimized/infrastructure-planning-platform-card.webp"
+              srcset="./assets/optimized/infrastructure-planning-platform-card-640.webp 640w, ./assets/optimized/infrastructure-planning-platform-card.webp 1260w"
+              sizes="(max-width: 900px) 100vw, 40vw"
+              alt="Infrastructure planning map workspace"
+              width="1260"
+              height="610"
+              loading="lazy"
+            /><span class="project-body"
+              ><span class="project-name">Infrastructure planning</span
+              ><span class="project-problem"
+                >Kept map, climate, energy, and site data together in one
+                workspace.</span
+              ><span class="project-result"
+                ><strong>My role</strong> Full-stack developer on a team of
+                four</span
+              ><span class="project-result"
+                ><strong>Result</strong> Used by marketing, engineering, and
+                client teams to assess sites</span
+              ><span class="project-link">Read case study <span aria-hidden="true">→</span></span></span
+            ></a
           >
         </div>
       </section>
 
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about-heading" data-reveal>
-          <h2 id="about-title">Rules into reliable systems.</h2>
+      <section class="about" id="services" aria-labelledby="about-title">
+        <div class="about-heading">
+          <h2 id="about-title">Where I can help.</h2>
           <p>
-            Nearly 10 years in production software, including 8+ years building
-            Node.js backends and leading 50+ web and mobile deliveries from
-            architecture through release.
+            8+ years building Node.js backends and 50+ web and mobile
+            deliveries, from architecture through release. I work directly
+            with founders and product teams.
           </p>
         </div>
         <dl class="practice-list">
-          <div data-reveal>
-            <dt>Model the domain</dt>
+          <div>
+            <dt>Improve an existing product</dt>
             <dd>
-              Make ownership, state changes, permissions, and failure cases
-              explicit before they harden into code.
+              Fix the slow, fragile, or confusing parts of a live web or mobile
+              app without stopping the roadmap.
             </dd>
           </div>
-          <div data-reveal>
-            <dt>Build the shared path</dt>
+          <div>
+            <dt>Deliver a backend or integration</dt>
             <dd>
-              Shape APIs, schemas, integrations, and deployment paths so the
-              product works end to end.
+              APIs, data models, payments, accounting, maps, and production AI
+              features that work end to end.
             </dd>
           </div>
-          <div data-reveal>
-            <dt>Lead the delivery</dt>
+          <div>
+            <dt>Take over an inherited system</dt>
             <dd>
-              Translate requirements, review decisions, coordinate the team, and
-              keep tradeoffs visible.
+              Understand what is there, make it safe to change, and move it to
+              an architecture your team owns.
             </dd>
           </div>
-          <div data-reveal>
-            <dt>Harden production</dt>
+          <div>
+            <dt>Lead the release</dt>
             <dd>
-              Use real feedback to improve reliability, security, indexing,
-              payloads, and operational edges.
+              Turn requirements into a plan, review the code, coordinate the
+              team, and keep tradeoffs visible until it ships.
             </dd>
           </div>
         </dl>
       </section>
 
-      <section class="additional-work" aria-labelledby="additional-title">
-        <header class="section-heading" data-reveal>
-          <h2 id="additional-title">More product work.</h2>
-          <p>Selected systems beyond the three detailed case studies.</p>
-        </header>
-        <div class="additional-grid">
-          <article data-reveal>
-            <img
-              src="./assets/optimized/oto-work-card.webp"
-              alt="oto.work freelance management product"
-              width="1260"
-              height="722"
-              loading="lazy"
-            />
-            <h3>oto.work</h3>
-            <p>
-              Freelance management SaaS with invoicing, payments, contracts,
-              reminders, and proposal generation.
-            </p>
-          </article>
-          <article data-reveal>
-            <img
-              src="./assets/optimized/zonar-card.webp"
-              alt="Zonar homepage with categories for nearby services"
-              width="1260"
-              height="722"
-              loading="lazy"
-            />
-            <h3><a href="https://zonar.my/">Zonar</a></h3>
-            <p>
-              A Malaysian marketplace where people find nearby service providers, chat about a job, and agree on a price.
-            </p>
-          </article>
-          <article data-reveal>
-            <div class="taskemia-art" aria-label="Camelot by Taskemia">
-              <img src="./assets/client-logos/camelot.webp" alt="Camelot app icon" width="144" height="144" loading="lazy" />
-            </div>
-            <h3>Taskemia wellness apps</h3>
-            <p>
-              I helped build apps for people working on goals together, including Camelot — Habits made fun, Camelot — Do it together, and Money In The Pot.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="current-work" aria-labelledby="current-work-title">
-        <header class="section-heading">
-          <h2 id="current-work-title">Current work.</h2>
-          <p>One system recently shipped and one active build extending my product-engineering practice.</p>
-        </header>
-        <div class="current-work-grid">
-          <article class="current-shipped">
-            <div>
-              <h3>Recently shipped: Homeward</h3>
-              <p>
-                A local-first Android and Mac system that moves original photos
-                and videos to an external drive over home Wi-Fi—without hosted
-                cloud storage, accounts, or a subscription.
-              </p>
-            </div>
-            <dl>
-              <div><dt>Validated</dt><dd>Approximately 14,000 items and 60 GB on physical hardware.</dd></div>
-              <div><dt>Recovery</dt><dd>Tested across Wi-Fi changes, restarts, sleep, and drive reconnects.</dd></div>
-            </dl>
-            <a href="https://github.com/ahmedtehseen/homeward" target="_blank" rel="noreferrer">Explore Homeward ↗</a>
-          </article>
-          <article class="current-building">
-            <div>
-              <h3>In progress: Streamwise AI</h3>
-              <p>
-                Visitors can ask questions about my work and flag an answer for review, and I can update the documents the assistant uses.
-              </p>
-            </div>
-            <a href="https://streamwise.tehseenahmed.me" target="_blank" rel="noreferrer">Open the live app ↗</a>
-          </article>
-        </div>
-      </section>
-
       <section class="proof" id="proof" aria-labelledby="proof-title">
-        <header class="section-heading" data-reveal>
+        <header class="section-heading">
           <h2 id="proof-title">What clients say.</h2>
           <p>
             Direct client feedback, with public review links where available.
           </p>
         </header>
-        <blockquote class="feature-quote" data-reveal>
+        <blockquote class="feature-quote">
           <p>
             “Tehseen has been crucial in developing several app and web
             solutions for my company. He is great at communication.”
@@ -327,7 +268,7 @@
           <footer>René N. · Founder</footer>
         </blockquote>
         <div class="quote-row">
-          <blockquote data-reveal>
+          <blockquote>
             <p>
               “Tehseen really cares about your product”
             </p>
@@ -340,13 +281,13 @@
               >
             </footer>
           </blockquote>
-          <blockquote data-reveal>
+          <blockquote>
             <p>
               “they did wonderfully in executing our vision.”
             </p>
             <footer><a href="https://clutch.co/profile/digitaleap#review-303233" target="_blank" rel="noreferrer">Executive, Taskemia Inc. ↗</a></footer>
           </blockquote>
-          <blockquote data-reveal>
+          <blockquote>
             <p>
               “The company has grown with us, and it has been a pleasure to work
               with this team.”
@@ -363,28 +304,97 @@
         </div>
       </section>
 
+      <section class="additional-work" aria-labelledby="additional-title">
+        <header class="section-heading">
+          <h2 id="additional-title">More product work.</h2>
+          <p>Other client products, plus what I’m building now.</p>
+        </header>
+        <div class="additional-grid">
+          <article>
+            <img
+              src="./assets/optimized/oto-work-card.webp"
+              alt="oto.work freelance management product"
+              width="645"
+              height="520"
+              loading="lazy"
+            />
+            <h3><a href="https://oto.work/">oto.work</a></h3>
+            <p>
+              Freelance management SaaS with invoicing, payments, contracts,
+              reminders, and proposal generation.
+            </p>
+          </article>
+          <article>
+            <img
+              src="./assets/optimized/zonar-card.webp"
+              alt="Zonar homepage with categories for nearby services"
+              width="760"
+              height="520"
+              loading="lazy"
+            />
+            <h3><a href="https://zonar.my/">Zonar</a></h3>
+            <p>
+              A Malaysian marketplace where people find nearby service providers, chat about a job, and agree on a price.
+            </p>
+          </article>
+          <article>
+            <div class="taskemia-art" aria-label="Camelot by Taskemia">
+              <img src="./assets/client-logos/camelot.webp" alt="Camelot app icon" width="144" height="144" loading="lazy" />
+            </div>
+            <h3>Taskemia wellness apps</h3>
+            <p>
+              I helped build apps for people working on goals together, including Camelot — Habits made fun, Camelot — Do it together, and Money In The Pot.
+            </p>
+          </article>
+        </div>
+        <div class="current-work-grid" aria-label="Current work">
+          <article class="current-shipped">
+            <p class="current-label">Recently shipped</p>
+            <h3>Homeward</h3>
+            <p>
+              A local-first Android and Mac system that moves original photos
+              and videos to an external drive over home Wi-Fi, without hosted
+              cloud storage, accounts, or a subscription. Validated with about
+              14,000 items and 60 GB on physical hardware.
+            </p>
+            <a href="https://github.com/ahmedtehseen/homeward" target="_blank" rel="noreferrer">Explore Homeward ↗</a>
+          </article>
+          <article class="current-building">
+            <p class="current-label">In progress</p>
+            <h3>Streamwise AI</h3>
+            <p>
+              Visitors can ask questions about my work and flag an answer for review, and I can update the documents the assistant uses.
+            </p>
+            <a href="https://streamwise.tehseenahmed.me" target="_blank" rel="noreferrer">Open the live app ↗</a>
+          </article>
+        </div>
+      </section>
+
       <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-copy" data-reveal>
-          <h2 id="contact-title">Bring me the difficult part.</h2>
+        <div class="contact-copy">
+          <h2 id="contact-title">Tell me about your project.</h2>
           <p>
-            If your product has complicated rules, an inherited architecture, or
-            a delivery problem that needs senior ownership, tell me what is
-            getting in the way.
+            A new build, an inherited codebase, or a backend that needs senior
+            ownership. Share what you’re working on and what’s getting in the
+            way. On weekdays, you’ll usually hear back from me within a few
+            hours.
           </p>
           <p class="contact-availability">
-            I’m available for full-time roles, 40 hours a week, Monday to
-            Friday, and can work US, UK and European hours. On weekdays, you’ll usually hear back from me within a few hours.
+            Also open to full-time roles, 40 hours a week, across US, UK and
+            European hours.
           </p>
-          <a
-            class="button primary"
-            href="https://cal.com/tehseenahmed/30min"
-            target="_blank"
-            rel="noreferrer"
-            >Book a 30-min call</a
-          >
-          <a class="contact-email" href="mailto:tehseen.siddiq@gmail.com"
-            >tehseen.siddiq@gmail.com</a
-          >
+          <div class="contact-alt">
+            <a
+              class="button secondary"
+              href="https://cal.com/tehseenahmed/30min"
+              target="_blank"
+              rel="noreferrer"
+              >Book a 30-min call</a
+            >
+            <a class="contact-email" href="mailto:tehseen.siddiq@gmail.com"
+              >tehseen.siddiq@gmail.com</a
+            >
+          </div>
         </div>
         <form
           class="contact-form"
@@ -393,13 +403,14 @@
           action="/thank-you"
           data-netlify="true"
           netlify-honeypot="bot-field"
-          data-reveal
+          aria-describedby="form-required-note"
         >
           <input type="hidden" name="form-name" value="contact" />
           <input type="hidden" name="subject" value="New portfolio contact" />
           <p class="hidden-field" aria-hidden="true">
             <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
           </p>
+          <p class="form-note" id="form-required-note">All fields are required.</p>
           <label for="name">Name</label
           ><input id="name" name="name" autocomplete="name" required /><label
             for="email"
@@ -413,20 +424,25 @@
           /><label for="intent">I’m reaching out about</label
           ><select id="intent" name="intent" required>
             <option value="" selected disabled>Select one</option>
-            <option value="full-time-role">A full-time role</option>
             <option value="client-project">A client project</option>
+            <option value="full-time-role">A full-time role</option>
             <option value="conversation">A conversation</option>
             <option value="other">Something else</option>
           </select><label for="message">What needs solving?</label
-          ><textarea id="message" name="message" rows="5" required></textarea
-          ><button class="button primary" type="submit">Send message</button>
+          ><p class="form-hint" id="message-hint">
+            A few lines is enough: what the product does, what’s blocking you,
+            and any timing you have in mind.
+          </p
+          ><textarea id="message" name="message" rows="5" required aria-describedby="message-hint"></textarea
+          ><p class="form-status" role="status" aria-live="polite"></p
+          ><button class="button primary" type="submit">Send project details</button>
         </form>
       </section>
     </main>
     <footer class="site-footer">
       <strong>Tehseen Ahmed</strong
-      ><span>Senior software engineer and technical lead</span
-      ><a href="https://cal.com/tehseenahmed/30min" target="_blank" rel="noreferrer">Book a 30-min call</a>
+      ><span>Senior software engineer for founders and product teams</span
+      ><a href="#contact">Discuss your project</a>
     </footer>
     <script src="./script.js"></script>
   </body>

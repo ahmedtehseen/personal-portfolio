@@ -8,15 +8,55 @@ contactForm?.addEventListener("focusin", () => {
   window.gtag("event", "form_start", { form_name: "contact" });
 });
 const pendingLeadKey = "portfolio.pendingLead";
-contactForm?.addEventListener("submit", () => {
-  if (typeof window.gtag !== "function") return;
+function recordSubmission() {
   const inquiryType = contactForm.elements.intent.value;
   try {
     sessionStorage.setItem(pendingLeadKey, JSON.stringify({ inquiryType, submittedAt: Date.now() }));
   } catch {
     // The native Netlify submission also works when storage is unavailable.
   }
-  window.gtag("event", "form_submit", { form_name: "contact", inquiry_type: inquiryType });
+  if (typeof window.gtag === "function")
+    window.gtag("event", "form_submit", { form_name: "contact", inquiry_type: inquiryType });
+}
+
+let contactFormSending = false;
+contactForm?.addEventListener("submit", async (event) => {
+  recordSubmission();
+  // Without fetch, the browser falls back to the native Netlify POST.
+  if (typeof window.fetch !== "function" || typeof URLSearchParams !== "function") return;
+  event.preventDefault();
+  if (contactFormSending) return;
+
+  const status = contactForm.querySelector(".form-status");
+  const button = contactForm.querySelector('button[type="submit"]');
+  const buttonLabel = button.textContent;
+  contactFormSending = true;
+  button.setAttribute("aria-disabled", "true");
+  button.textContent = "Sending…";
+  status.removeAttribute("data-state");
+  status.textContent = "Sending your message…";
+
+  try {
+    const response = await fetch(contactForm.getAttribute("action") || "/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(contactForm)).toString(),
+    });
+    if (!response.ok) throw new Error(`Form submission failed with ${response.status}`);
+    status.textContent = "Message sent. Taking you to the confirmation page…";
+    window.location.assign(contactForm.getAttribute("action") || "/thank-you");
+  } catch {
+    status.dataset.state = "error";
+    status.innerHTML =
+      'Your message didn’t send. Your text is still here, so you can try again, or email <a href="mailto:tehseen.siddiq@gmail.com">tehseen.siddiq@gmail.com</a>.';
+    button.textContent = "Try again";
+    button.removeAttribute("aria-disabled");
+    contactFormSending = false;
+    if (typeof window.gtag === "function")
+      window.gtag("event", "form_error", { form_name: "contact" });
+    return;
+  }
+  button.textContent = buttonLabel;
 });
 
 if (document.querySelector(".thank-you-page")) {
@@ -65,12 +105,43 @@ function openBookingDialog() {
   cal("inline", { elementOrSelector: "#booking-calendar", calLink: "tehseenahmed/30min",
     config: { layout: "month_view", theme: "light" } });
 
+  // Measure completed bookings separately from opening the dialog.
+  cal("on", {
+    action: "bookingSuccessful",
+    callback: () => {
+      if (typeof window.gtag === "function")
+        window.gtag("event", "booking_complete", { booking_type: "30min", page_path: location.pathname });
+    },
+  });
+
   const script = document.createElement("script");
   script.src = "https://app.cal.com/embed/embed.js";
   const status = dialog.querySelector('[role="status"]');
-  script.addEventListener("load", () => status.remove());
+  const calendar = dialog.querySelector("#booking-calendar");
+  const showFallback = (message) => {
+    status.className = "booking-fallback";
+    status.innerHTML = `${message} <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open the calendar on Cal.com ↗</a>`;
+    if (!status.isConnected) calendar.prepend(status);
+  };
+  // If the embed loads but never renders a calendar, offer the direct link.
+  const renderTimeout = setTimeout(() => {
+    if (!calendar.querySelector("iframe, cal-inline")) showFallback("The calendar is taking longer than usual.");
+  }, 12000);
+  script.addEventListener("load", () => {
+    status.textContent = "Loading available times…";
+    const markRendered = () => {
+      if (!calendar.querySelector("iframe, cal-inline")) return false;
+      clearTimeout(renderTimeout);
+      status.remove();
+      observer.disconnect();
+      return true;
+    };
+    const observer = new MutationObserver(markRendered);
+    if (!markRendered()) observer.observe(calendar, { childList: true, subtree: true });
+  });
   script.addEventListener("error", () => {
-    status.textContent = "The calendar couldn’t load. Open it on Cal.com to choose a time.";
+    clearTimeout(renderTimeout);
+    showFallback("The calendar couldn’t load.");
   });
   document.head.append(script);
 }
@@ -91,6 +162,7 @@ function ctaType(link) {
   if (href.endsWith(".pdf")) return "resume_download";
   if (href.includes("linkedin.com")) return "linkedin";
   if (href.includes("github.com")) return "github";
+  if (href.endsWith("#contact")) return "discuss_project";
   if (href.includes("/work/")) return "case_study";
   if (href.includes("streamwise")) return "streamwise";
   return null;
@@ -109,24 +181,3 @@ document.addEventListener("click", (event) => {
     page_path: location.pathname,
   });
 });
-if (document.body.classList.contains("case-study-page")) {
-  document
-    .querySelectorAll(
-      ".case-section-heading, .case-split > *, .case-card, .case-tech-card, .case-gallery figure, .case-outcome > *",
-    )
-    .forEach((element) => element.setAttribute("data-reveal", ""));
-}
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-in");
-      revealObserver.unobserve(entry.target);
-    }
-  },
-  { rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
-);
-document
-  .querySelectorAll("[data-reveal]")
-  .forEach((element) => revealObserver.observe(element));
