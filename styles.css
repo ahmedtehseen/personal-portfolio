@@ -469,6 +469,104 @@ html:has(.booking-dialog[open]) {
 .project-row:focus-visible .project-link {
   color: #7fe0c7;
 }
+.services {
+  padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
+}
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.offer {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto auto;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.offer-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.offer h3 {
+  font-size: var(--lead);
+  line-height: 1.1;
+}
+.offer-pitch {
+  color: var(--muted);
+}
+.offer-includes {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--small);
+}
+.offer-includes li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.offer-includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+.offer-price {
+  display: grid;
+  gap: 0.1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+.offer-price strong {
+  font-size: var(--lead);
+  line-height: 1.2;
+}
+.offer-price span {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.offer-proof-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.offer-proof {
+  justify-self: start;
+  font-size: var(--small);
+  font-weight: 800;
+}
+.offer-proof:hover {
+  color: var(--accent);
+}
+.offer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.offer-cta p {
+  max-width: 48ch;
+  font-size: var(--lead);
+  line-height: 1.35;
+}
+/* Offers and the practice list share a background, so separate them with a rule. */
+.services + .about {
+  margin-inline: var(--margin);
+  padding-inline: 0;
+  border-top: 1px solid #c6cfc6;
+}
 .about {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -785,6 +883,9 @@ blockquote footer {
   .quote-row {
     grid-template-columns: 1fr;
   }
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 620px) {
   .client-proof {
@@ -859,7 +960,8 @@ blockquote footer {
   .contact {
     grid-template-columns: 1fr;
   }
-  .contact-form .button {
+  .contact-form .button,
+  .offer-cta .button {
     width: 100%;
   }
   .thank-you-page .button {
