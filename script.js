@@ -84,7 +84,7 @@ function openBookingDialog() {
 
   const dialog = document.createElement("dialog");
   dialog.className = "booking-dialog";
-  dialog.setAttribute("aria-label", "Book a 30-minute call with Tehseen");
+  dialog.setAttribute("aria-label", "Book a free 30-minute call with Tehseen");
   dialog.innerHTML = `
     <div class="booking-tools">
       <a href="${bookingUrl}" target="_blank" rel="noreferrer">Open calendar in a new tab ↗</a>
