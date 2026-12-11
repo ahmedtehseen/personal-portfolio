@@ -478,8 +478,8 @@ html:has(.booking-dialog[open]) {
   gap: var(--gutter);
 }
 .offer {
-  display: grid;
-  grid-template-rows: auto auto auto 1fr auto auto;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--surface);
@@ -500,6 +500,7 @@ html:has(.booking-dialog[open]) {
   color: var(--muted);
 }
 .offer-includes {
+  flex: 1;
   display: grid;
   gap: 0.4rem;
   align-content: start;
@@ -520,6 +521,69 @@ html:has(.booking-dialog[open]) {
   width: 0.5rem;
   height: 2px;
   background: var(--accent);
+}
+.offer-note {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.offer-note strong {
+  color: var(--ink);
+}
+/* The audit is the entry offer, so it spans the row above the other three. */
+.offer-audit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: var(--gutter);
+  background: var(--dark);
+  color: var(--dark-ink);
+}
+.offer-audit-main,
+.offer-audit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.offer-audit h3 {
+  font-size: var(--head);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.offer-audit .offer-label {
+  color: #7fe0c7;
+}
+.offer-audit .offer-pitch,
+.offer-audit .offer-note,
+.offer-audit .offer-price span {
+  color: #cdd4cd;
+}
+.offer-audit .offer-includes li::before {
+  background: #7fe0c7;
+}
+.offer-audit .offer-includes {
+  flex: 0 0 auto;
+}
+.offer-audit .offer-price {
+  border-top-color: var(--dark-ink);
+}
+.offer-audit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+.offer-audit .text-action {
+  color: var(--dark-ink);
+}
+.hero-rating {
+  font-size: var(--small);
+}
+.hero-rating a {
+  font-weight: 700;
+}
+.hero-rating strong {
+  color: var(--accent);
+  font-size: var(--body);
 }
 .offer-price {
   display: grid;
@@ -883,7 +947,8 @@ blockquote footer {
   .quote-row {
     grid-template-columns: 1fr;
   }
-  .offer-grid {
+  .offer-grid,
+  .offer-audit {
     grid-template-columns: 1fr;
   }
 }
@@ -961,7 +1026,8 @@ blockquote footer {
     grid-template-columns: 1fr;
   }
   .contact-form .button,
-  .offer-cta .button {
+  .offer-cta .button,
+  .offer-audit-actions .button {
     width: 100%;
   }
   .thank-you-page .button {
