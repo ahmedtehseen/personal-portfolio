@@ -48,3 +48,15 @@
   to = "/work/infrastructure-planning-platform/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/streamwise-ai"
+  to = "/work/streamwise-ai/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/streamwise-ai/"
+  to = "/work/streamwise-ai/"
+  status = 301
+  force = true
