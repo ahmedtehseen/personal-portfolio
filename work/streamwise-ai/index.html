@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streamwise AI Case Study | Tehseen Ahmed</title>
+    <meta name="description" content="How I built a public AI assistant that answers from my own documents with sources, then checked it the way I check a client's app: access, keys, database, bugs, speed, and deploys." />
+    <link rel="canonical" href="https://tehseenahmed.me/work/streamwise-ai/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Streamwise AI Case Study | Tehseen Ahmed" />
+    <meta property="og:description" content="A public AI assistant with source-backed answers, usage limits, and tested deploys, including one real production bug found and fixed." />
+    <meta property="og:url" content="https://tehseenahmed.me/work/streamwise-ai/" />
+    <meta property="og:image" content="https://tehseenahmed.me/assets/optimized/streamwise-chat-card.webp" />
+    <meta property="og:image:alt" content="Streamwise AI chat screen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://tehseenahmed.me/assets/optimized/streamwise-chat-card.webp" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-CPH3MHS4ET"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-CPH3MHS4ET");
+    </script>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../case-studies.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Streamwise AI Case Study",
+        "description": "A public AI assistant with source-backed answers, checked for access, keys, database, bugs, speed, and deploys.",
+        "author": {"@type": "Person", "name": "Tehseen Ahmed", "url": "https://tehseenahmed.me/"},
+        "mainEntityOfPage": {"@type": "WebPage", "@id": "https://tehseenahmed.me/work/streamwise-ai/"},
+        "image": "https://tehseenahmed.me/assets/optimized/streamwise-chat-card.webp"
+      }
+    </script>
+  </head>
+  <body class="case-study-page">
+    <a class="skip-link" href="#case-content">Skip to case study</a>
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="Tehseen Ahmed home">
+        <span class="brand-mark" aria-hidden="true">TA</span>
+        <span class="brand-copy"><strong>Tehseen Ahmed</strong><small>Senior software engineer</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Case study navigation">
+        <a class="nav-secondary" href="../../index.html#work">All work</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a class="nav-cta" href="https://cal.com/tehseenahmed/30min" target="_blank" rel="noreferrer">Book a free call</a>
+      </nav>
+    </header>
+
+    <main id="case-content">
+      <section class="case-hero" aria-labelledby="project-title">
+        <div class="case-hero-copy">
+          <h1 id="project-title">An AI app, checked before it ships.</h1>
+          <p class="hero-subcopy">Streamwise AI answers questions about my work from documents I choose, and shows the source behind every answer. I built it, then checked it the way I check a client’s app in an App Rescue Audit.</p>
+          <div class="case-hero-actions">
+            <a class="button primary" href="../../index.html#audit">See the audit</a>
+            <a class="button secondary" href="#production-bug">The production bug</a>
+          </div>
+        </div>
+        <aside class="case-hero-note">
+          <strong>My role</strong>
+          <p>Sole developer: product, architecture, backend, database, tests, and deployment. My own product, not client work.</p>
+        </aside>
+      </section>
+
+      <div class="case-fact-row" aria-label="Project facts">
+        <div class="case-fact"><strong>Oct–Nov 2026</strong><span>built in 7 weekly milestones</span></div>
+        <div class="case-fact"><strong>149 tests</strong><span>passing at the Nov 10 live check</span></div>
+        <div class="case-fact"><strong>1 live bug</strong><span>found and fixed in production</span></div>
+        <div class="case-fact"><strong>Open code</strong><span><a href="https://github.com/ahmedtehseen/streamwise-ai" target="_blank" rel="noreferrer">public on GitHub</a></span></div>
+      </div>
+
+      <section class="case-lead" aria-label="Project summary">
+        <figure class="case-lead-figure"><img src="../../assets/optimized/streamwise-chat-card.webp" srcset="../../assets/optimized/streamwise-chat-card-640.webp 640w, ../../assets/optimized/streamwise-chat-card.webp 1260w" sizes="(max-width: 900px) 100vw, 60vw" alt="Streamwise AI chat screen with Chat, Spec, and Portfolio Assistant modes" width="1260" height="800" decoding="async" /><figcaption><strong>Streamwise AI.</strong> Chat, structured task specs, and a Portfolio Assistant that answers from my own documents.</figcaption></figure>
+        <dl class="case-summary">
+          <div><dt>The problem</dt><dd>A public AI app is easy to demo and easy to break. Anyone can call it, every call spends model quota, and an answer with no source can’t be trusted.</dd></div>
+          <div><dt>What I did</dt><dd>Built it on Next.js, Supabase, and the Gemini API, then added usage limits, source-backed answers, clear failure messages, and automated checks on every change.</dd></div>
+          <div><dt>Outcome</dt><dd>A live assistant that answers from my documents, says when it doesn’t know, and was checked against the deployed app, which is where one real bug turned up.</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-heading">
+          <h2>From working demo to safe to leave running.</h2>
+          <p>By week 5 the assistant worked. Weeks 6 and 7 were about what happens when strangers use it.</p>
+        </div>
+        <div class="case-flow" aria-label="How Streamwise AI evolved">
+          <div><strong>Weeks 1–4</strong><span>Streaming chat, structured task specs, approved tool calls, and screenshot intake.</span></div>
+          <div><strong>Week 5</strong><span>A Portfolio Assistant that answers from my documents and shows its sources.</span></div>
+          <div><strong>Weeks 6–7</strong><span>Shared usage limits, fallbacks, answer flags, safe document updates, and live checks.</span></div>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-heading">
+          <h2>The same checks as the audit.</h2>
+          <p>Each area below is on the App Rescue Audit checklist. Here is what I put in place on my own app.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card"><p class="case-year">Sign-in and data access</p><h3>Only the owner can change the data</h3><p>Visitors can ask questions and flag an answer. Adding, replacing, or deleting documents needs an owner secret, and the app refuses those actions in production if the secret is missing.</p></article>
+          <article class="case-card"><p class="case-year">Exposed keys</p><h3>Keys stay on the server</h3><p>The AI and database keys are used only in server code and never reach the browser. Errors are logged without the provider’s message, which can repeat a user’s question or document text.</p></article>
+          <article class="case-card"><p class="case-year">Database</p><h3>Every change is checked</h3><p>Eleven ordered database updates, validated in CI and checked against the live database with a read-only schema query.</p></article>
+          <article class="case-card"><p class="case-year">Bugs and deploys</p><h3>Nothing ships untested</h3><p>Every change runs lint, unit and API tests, a production build, and browser tests at phone and tablet widths in GitHub Actions.</p></article>
+          <article class="case-card"><p class="case-year">Speed</p><h3>No wasted AI calls</h3><p>Questions with no match in my documents get an honest “not enough evidence” without calling the AI model. Slow answers stop at a deadline with a clear message.</p></article>
+          <article class="case-card"><p class="case-year">Cost and failure</p><h3>Limits and fallbacks</h3><p>Visitors get 3 AI actions a minute and 10 a day, with caps across everyone, so the free tiers can’t run dry. If the search model fails, keyword search takes over and the page says so.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section" id="production-bug">
+        <div class="case-split">
+          <div>
+            <h2>A real bug, found in production.</h2>
+            <p>On November 10 I ran my live checks against the deployed app. Asking a question and getting a sourced answer worked. Flagging an answer for review failed with an error, even though the flag was saved.</p>
+            <p>A read-only check of the live database showed why: one database update had never been applied there, so the app was missing a field it needed. I applied that update, ran the full schema check again, and flagging worked. Every other live check passed, and I removed all test data afterwards.</p>
+          </div>
+          <aside class="case-note">
+            <strong>Why this matters for your app</strong>
+            <p>Every automated test passed. The bug only existed where the code and the live database disagreed. That gap between what’s in the repo and what’s actually deployed is one of the first things the audit checks.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="case-section">
+        <div class="case-section-heading">
+          <h2>How it works.</h2>
+          <p>A small stack, chosen to run on free tiers while staying honest about what it knows.</p>
+        </div>
+        <div class="case-tech-grid">
+          <article class="case-tech-card"><h3>App</h3><p>Next.js, React, and TypeScript, with streaming chat responses, hosted on Vercel.</p></article>
+          <article class="case-tech-card"><h3>Search and answers</h3><p>Supabase Postgres with pgvector. Meaning-based and keyword search are combined, and each answer names the document, section, and lines it came from.</p></article>
+          <article class="case-tech-card"><h3>Checks</h3><p>Vitest, Playwright, and GitHub Actions on every change, plus written records of each live check against the real services.</p></article>
+        </div>
+      </section>
+
+      <section class="case-section case-outcome" id="outcome">
+        <div>
+          <h2>What it shows.</h2>
+          <p>Streamwise is a demo, so it runs on Gemini’s free tier, which may use submitted data to improve Google’s products. It isn’t meant for private documents. For a client’s private documents, the <a href="../../index.html#services">Private AI</a> offer keeps the assistant on infrastructure you control.</p>
+          <div class="case-proof-grid">
+            <div class="case-proof"><strong>149 tests</strong><span>passing at the Nov 10 live check</span></div>
+            <div class="case-proof"><strong>11 updates</strong><span>verified on the live database</span></div>
+            <div class="case-proof"><strong>0 AI calls</strong><span>for questions my documents can’t answer</span></div>
+          </div>
+        </div>
+        <aside class="case-cta" aria-labelledby="case-cta-title">
+          <h2 id="case-cta-title">Worried about your own app?</h2>
+          <p>The App Rescue Audit runs these checks on your app: sign-in and data access, exposed keys, payments, the database, bugs, speed, and deploys. You get a ranked report in 3 business days.</p>
+          <div class="case-cta-actions">
+            <a class="button primary" href="https://cal.com/tehseenahmed/30min" target="_blank" rel="noreferrer">Book a free 30-min call</a>
+            <a class="text-action" href="../../index.html#audit">See what the audit covers</a>
+            <a class="text-action" href="https://streamwise.tehseenahmed.me" target="_blank" rel="noreferrer">Try Streamwise AI ↗</a>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="case-footer">
+      <span>Streamwise AI case study</span>
+      <span><a href="../infrastructure-planning-platform/">Previous case study: Infrastructure Planning Platform</a> · <a href="../../index.html#contact">Contact Tehseen</a></span>
+    </footer>
+    <script src="../../script.js"></script>
+  </body>
+</html>
