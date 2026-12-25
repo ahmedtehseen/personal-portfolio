@@ -20,14 +20,14 @@
       content="Your stalled app, fixed and shipped. I rescue buggy or half-built React, React Native, and AI-powered apps for startups and small businesses."
     />
     <meta property="og:url" content="https://tehseenahmed.me/" />
-    <meta property="og:image" content="https://tehseenahmed.me/assets/social/home.jpg" />
+    <meta property="og:image" content="https://tehseenahmed.me/assets/social/home-v2.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tehseen Ahmed: Your stalled app, fixed and shipped. Free 30-min call. 4.9/5 from 97 Fiverr reviews." />
+    <meta property="og:image:alt" content="Tehseen Ahmed: Your stalled app, fixed and shipped. Free 30-min call. 4.9/5 from 103 client reviews." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://tehseenahmed.me/assets/social/home.jpg" />
-    <meta name="twitter:image:alt" content="Tehseen Ahmed: Your stalled app, fixed and shipped. Free 30-min call. 4.9/5 from 97 Fiverr reviews." />
+    <meta name="twitter:image" content="https://tehseenahmed.me/assets/social/home-v2.jpg" />
+    <meta name="twitter:image:alt" content="Tehseen Ahmed: Your stalled app, fixed and shipped. Free 30-min call. 4.9/5 from 103 client reviews." />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="./assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/favicon.png" />
@@ -48,7 +48,8 @@
             "sameAs": [
               "https://www.linkedin.com/in/tehseensiddiq/",
               "https://github.com/ahmedtehseen",
-              "https://www.fiverr.com/tehseensiddiq"
+              "https://www.fiverr.com/tehseensiddiq",
+              "https://www.upwork.com/freelancers/~016e46d8cd0893fd82"
             ]
           },
           {
@@ -56,7 +57,7 @@
             "@id": "https://tehseenahmed.me/#service",
             "name": "Tehseen Ahmed, app rescue and software engineering",
             "url": "https://tehseenahmed.me/",
-            "image": "https://tehseenahmed.me/assets/social/home.jpg",
+            "image": "https://tehseenahmed.me/assets/social/home-v2.jpg",
             "founder": { "@id": "https://tehseenahmed.me/#person" },
             "areaServed": "Worldwide",
             "serviceType": ["App rescue audit", "AI app rescue and maintenance", "Custom internal tools", "Private AI assistants"]
@@ -140,8 +141,8 @@
             >
           </div>
           <p class="hero-rating">
-            <a href="https://www.fiverr.com/tehseensiddiq" target="_blank" rel="noreferrer"
-              ><strong>4.9/5</strong> from 97 Fiverr reviews ↗</a
+            <a href="#reviews"
+              ><strong>4.9/5</strong> from 103 client reviews (Fiverr, Clutch, Upwork)</a
             >
           </p>
           <div class="profile-links" aria-label="Professional profiles">
@@ -178,10 +179,12 @@
           <p>“We increased our users by 8000 after development of our mobile app.”</p>
           <footer><a href="https://clutch.co/profile/digitaleap#review-304413">Eboni Boyd, Senior Manager, Museum Advocate</a> · client-reported on Clutch</footer>
         </blockquote>
-        <div class="client-reviews">
+        <div class="client-reviews" id="reviews">
+          <p class="review-total"><strong>4.9/5</strong> from 103 client reviews</p>
           <p class="review-ratings">
-            <a href="https://www.fiverr.com/tehseensiddiq" target="_blank" rel="noreferrer"><strong>4.9/5</strong> from 97 Fiverr reviews ↗</a>
-            <a href="https://clutch.co/profile/digitaleap" target="_blank" rel="noreferrer"><strong>5.0/5</strong> from 3 verified Clutch client reviews ↗</a>
+            <a href="https://www.fiverr.com/tehseensiddiq" target="_blank" rel="noreferrer"><strong>4.9</strong> from 97 Fiverr reviews ↗</a>
+            <a href="https://clutch.co/profile/digitaleap" target="_blank" rel="noreferrer"><strong>5.0</strong> from 3 verified Clutch reviews of projects I led at Digitaleap ↗</a>
+            <a href="https://www.upwork.com/freelancers/~016e46d8cd0893fd82" target="_blank" rel="noreferrer"><strong>5.0</strong> from 3 Upwork reviews ↗</a>
           </p>
           <ul class="client-products" aria-label="Products I’ve worked on">
             <li><img src="./assets/client-logos/serve-me.webp" alt="" width="40" height="40" loading="lazy"><span>Serve Me</span></li>
@@ -326,7 +329,10 @@
             </ul>
             <p class="offer-price"><strong>From $500/month</strong><span>Monthly retainer, cancel anytime</span></p>
             <a class="button secondary offer-button" href="https://cal.com/tehseenahmed/30min" target="_blank" rel="noreferrer">Book a free 30-min call</a>
-            <a class="offer-proof" href="./work/museum-advocate/">Proof: taking over an inherited app <span aria-hidden="true">→</span></a>
+            <span class="offer-proof-group">
+              <a class="offer-proof" href="./work/museum-advocate/">Proof: taking over an inherited app <span aria-hidden="true">→</span></a>
+              <a class="offer-proof" href="#oto-work">oto.work: broken app, fixed then extended <span aria-hidden="true">→</span></a>
+            </span>
           </article>
           <article class="offer">
             <p class="offer-label">Project</p>
@@ -484,7 +490,7 @@
           <p>Other client products, plus what I’m building now.</p>
         </header>
         <div class="additional-grid">
-          <article>
+          <article id="oto-work">
             <img
               src="./assets/optimized/oto-work-card.webp"
               alt="oto.work freelance management product"
@@ -495,7 +501,9 @@
             <h3><a href="https://oto.work/">oto.work</a></h3>
             <p>
               Freelance management SaaS with invoicing, payments, contracts,
-              reminders, and proposal generation.
+              reminders, and proposal generation. It came to my team broken in
+              many places. We reviewed the code, fixed bugs in order of
+              priority, then built new features.
             </p>
           </article>
           <article>
