@@ -60,3 +60,15 @@
   to = "/work/streamwise-ai/"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/audit"
+  to = "/#audit"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/audit/"
+  to = "/#audit"
+  status = 301
+  force = true

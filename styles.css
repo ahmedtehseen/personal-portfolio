@@ -281,6 +281,14 @@ main > section {
 .client-proof footer {
   margin-top: .75rem;
 }
+.review-total {
+  margin: 0 0 .5rem;
+  font-weight: 700;
+}
+.review-total strong {
+  font-size: var(--lead);
+  color: var(--accent);
+}
 .review-ratings {
   display: flex;
   flex-wrap: wrap;
@@ -291,7 +299,6 @@ main > section {
   font-weight: 700;
 }
 .review-ratings strong {
-  font-size: var(--lead);
   color: var(--accent);
 }
 .client-products {
